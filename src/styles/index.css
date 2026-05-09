@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap");
+
+:root {
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --bg: #0d0f14;
+  --bg-card: #13161e;
+  --bg-card-hover: #1a1e28;
+  --bg-card-selected: #1c2030;
+
+  --color-text: #e8eaf0;
+  --color-muted: #5a6070;
+  --color-border: #1e2230;
+
+  --color-accent: #4f7bff;
+  --color-good: #2dd98f;
+  --color-warn: #f5a623;
+  --color-bad: #f0385a;
+
+  --color-ds-A: #4f7bff;
+  --color-ds-B: #2dd98f;
+  --color-ds-C: #f5a623;
+  --color-ds-D: #c77dff;
+
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+}
+.app-loading-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.app-loading-bar::after {
+  content: "";
+  position: absolute;
+  left: -60%;
+  top: 0;
+  bottom: 0;
+  width: 60%;
+  background: var(--color-accent);
+  animation: bar-slide 1.2s ease-in-out infinite;
+}
+@keyframes bar-slide {
+  to {
+    left: 100%;
+  }
+}
+.app-loading p {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
